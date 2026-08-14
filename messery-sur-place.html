@@ -1,222 +1,338 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Messery – Sur place</title>
-  <meta name="description" content="Carte sur place – Pizz'amore2.0 Messery" />
-  <link href="style-messery-sur-place.css" rel="stylesheet">
-  <link href="style-responsive.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carte sur place — Pizz'Amore 2.0 Messery. Entrées, pizzas, vins italiens, cocktails, desserts faits maison." />
+  <title>Sur place — Pizz'Amore Messery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #d4a843; --gold-light: #f0c96a; --red: #c0392b; --orange: #e8570a;
+      --dark: #0d0604; --dark2: #130a05; --dark3: #1c1008; --card: #18100a;
+      --border: rgba(212,168,67,0.2); --text: #f5ede0; --muted: #9e9282;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); opacity:0.3; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(8,4,2,0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); text-decoration: none; text-shadow: 0 0 20px rgba(212,168,67,0.35); }
+    .nav-back { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+
+    .page-header {
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--dark2), var(--dark));
+      border-bottom: 1px solid rgba(212,168,67,0.12);
+    }
+    .page-tag { display: inline-block; background: var(--red); color: #fff; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; font-weight: 600; margin-bottom: 1rem; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 0.8rem; }
+    .page-header h1 em { color: var(--gold); font-style: italic; }
+    .page-header p { color: var(--muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto; }
+
+    .menu-toggle {
+      background: var(--dark2); border-bottom: 1px solid rgba(212,168,67,0.12);
+      position: sticky; top: 68px; z-index: 50;
+    }
+    .menu-toggle .container { display: flex; gap: 0; }
+    .toggle-btn {
+      flex: 1; padding: 1rem; text-align: center; text-decoration: none;
+      color: var(--muted); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+    .toggle-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(200,169,110,0.06); }
+    .toggle-btn:hover { color: var(--gold); }
+
+    section { padding: 4rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.6rem; }
+    .divider { width: 56px; height: 2px; background: linear-gradient(to right, var(--gold), var(--orange), transparent); margin-bottom: 1.5rem; border-radius: 2px; }
+
+    .menu-nav {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 3.5rem;
+    }
+    .menu-nav-btn {
+      padding: 0.5rem 1.1rem; border: 1px solid rgba(212,168,67,0.15);
+      background: transparent; color: var(--muted); border-radius: 30px;
+      font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+      text-decoration: none;
+    }
+    .menu-nav-btn:hover { background: var(--gold); color: #0e0e0e; border-color: var(--gold); font-weight: 600; }
+
+    .menu-category { margin-bottom: 3.5rem; scroll-margin-top: 130px; }
+    .cat-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .cat-header h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
+    .cat-line { flex: 1; height: 1px; background: var(--border); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid rgba(212,168,67,0.15); border-radius: 6px; overflow: hidden; }
+    .menu-item { background: var(--card); padding: 1.1rem 1.3rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; transition: background 0.2s; }
+    .menu-item:hover { background: var(--dark3); }
+    .item-info { flex: 1; }
+    .item-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.2rem; color: var(--text); }
+    .item-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; font-style: italic; }
+    .item-price { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); font-weight: 700; white-space: nowrap; }
+
+    /* Wine table */
+    .wine-section { margin-bottom: 3rem; }
+    .wine-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .wine-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid rgba(212,168,67,0.15); border-radius: 4px; overflow: hidden; }
+    .wine-row { display: contents; }
+    .wine-cell { background: var(--card); padding: 0.8rem 1rem; font-size: 0.84rem; }
+    .wine-head { background: var(--dark3); color: var(--gold); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+    .wine-name { color: var(--text); }
+    .wine-price { color: var(--muted); text-align: center; }
+    .wine-price.gold { color: var(--gold); font-weight: 600; font-family: 'Playfair Display', serif; }
+
+    footer { background: #080402; padding: 2.5rem 2rem; border-top: 1px solid rgba(212,168,67,0.12); text-align: center; position: relative; }
+    footer::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),var(--orange),var(--gold),transparent); opacity:0.5; }
+    footer p { color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.2rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .wine-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="back" href="Messery.html">⟵ Messery</a>
-    <h1>Sur place – Pizz'amore2.0</h1>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Pizz'Amore</a>
+    <a href="Messery.html" class="nav-back">← Messery</a>
+  </nav>
+
+  <header class="page-header">
+    <span class="page-tag">Sur place · Messery</span>
+    <h1>Carte <em>sur place</em></h1>
+    <p>Service midi & soir — Mar–Sam · 12h–14h & 18h30–22h &nbsp;|&nbsp; Dim · 18h30–22h<br>Cuisine sur place · 19h00–21h30</p>
   </header>
 
-  <main class="wrapper">
-    <!-- Entrées -->
-    <section class="menu-group">
-      <h2>🥗 Nos entrées</h2>
-      <ul>
-        <li><span>Salade verte</span><strong>4.50€</strong></li>
-        <li><span>Duo de Bruschetta mix</span><strong>5.00€</strong></li>
-        <li><span>Légumes grillés</span><strong>10.00€</strong></li>
-        <li><span>Oeuf truffé</span><strong>12.00€</strong></li>
-        <li><span>Assiette charcuterie et fromage (1 personne)</span><strong>13.00€</strong></li>
-        <li><span>Carpaccio de boeuf et parmesan</span><strong>14.00€</strong></li>
-        <li><span>Salade caprése</span><em>Bufala, basilic, tomate</em><strong>14.00€</strong></li>
-      </ul>
-    </section>
+  <div class="menu-toggle">
+    <div class="container">
+      <a href="messery-sur-place.html" class="toggle-btn active">🍽️ Sur place</a>
+      <a href="messery-emporter.html" class="toggle-btn">🥡 À emporter</a>
+    </div>
+  </div>
 
-    <!-- Pizza classique -->
-    <section class="menu-group">
-      <h2>🍕 Pizza classique</h2>
-      <ul>
-        <li><span>Marinara</span><em>Tomate, ail, origan, basilic</em><strong>9.00€</strong></li>
-        <li><span>Marinara pesto</span><em>Tomate, pesto, basilic, origan</em><strong>11.00€</strong></li>
-        <li><span>Margherita</span><em>Tomate, mozza, basilic</em><strong>11.00€</strong></li>
-        <li><span>Napoli</span><em>Tomate, mozza, anchois, câpres</em><strong>14.00€</strong></li>
-        <li><span>Diavola</span><em>Tomate, mozza, salami piquant, olives</em><strong>14.00€</strong></li>
-        <li><span>Classique</span><em>Tomate, mozza, jambon, champignons</em><strong>14.00€</strong></li>
-        <li><span>Végétarienne</span><em>Tomate, mozza, aubergine, courgette, poivrons</em><strong>15.00€</strong></li>
-        <li><span>Quatre saisons</span><em>Tomate, mozza, jambon, champignons, olives, artichaut</em><strong>15.50€</strong></li>
-        <li><span>Italienne</span><em>Tomate, mozza, thon, oignons</em><strong>15.50€</strong></li>
-      </ul>
-    </section>
+  <section>
+    <div class="container">
 
-    <!-- Pizza blanche -->
-    <section class="menu-group">
-      <h2>🤍 Pizza blanche</h2>
-      <ul>
-        <li><span>La Carbonara</span><em>Crème fraiche, oeuf, pecorino, poivre, guanciale tostato (joue de porc séchée)</em><strong>14.50€</strong></li>
-        <li><span>La Chévre</span><em>Crème fraiche, mozza, chévre, miel</em><strong>14.50€</strong></li>
-        <li><span>La Quatre fromages</span><em>Mozza, mascarpone, gorgonzola, parmesan</em><strong>15.50€</strong></li>
-        <li><span>La Montagnarde</span><em>Crème fraiche, raclette, patate, jambon</em><strong>15.50€</strong></li>
-        <li><span>L’étoile blanche</span><em>Crème fraiche, mozza, jambon, roquette, parmesan</em><strong>16.00€</strong></li>
-        <li><span>La Genova</span><em>Pesto, mozza, courgette, roquette, parmesan</em><strong>16.50€</strong></li>
-        <li><span>La Mortadelle</span><em>Mortadelle, roquette, burrata (aoc), tomate cerise</em><strong>17.00€</strong></li>
-        <li><span>La Provencale</span><em>Crème fraiche, viande hachée, mozza, poivron grillés</em><strong>17.00€</strong></li>
-      </ul>
-    </section>
+      <div class="menu-nav">
+        <a href="#entrees" class="menu-nav-btn">🥗 Entrées</a>
+        <a href="#classique" class="menu-nav-btn">🍕 Classique</a>
+        <a href="#blanche" class="menu-nav-btn">🤍 Blanche</a>
+        <a href="#exclusive" class="menu-nav-btn">⭐ Exclusive</a>
+        <a href="#special" class="menu-nav-btn">💥 Spécial</a>
+        <a href="#calzone" class="menu-nav-btn">🌙 Calzone</a>
+        <a href="#focacce" class="menu-nav-btn">🥪 Focacce</a>
+        <a href="#desserts" class="menu-nav-btn">🍰 Desserts</a>
+        <a href="#vins" class="menu-nav-btn">🍷 Vins</a>
+        <a href="#cocktails" class="menu-nav-btn">🍹 Cocktails</a>
+        <a href="#boissons" class="menu-nav-btn">🥤 Boissons</a>
+      </div>
 
-    <!-- Pizza exclusive -->
-    <section class="menu-group">
-      <h2>⭐ Pizza exclusive</h2>
-       <ul>
-        <li><span>La Regina</span><em>Tomate, bufala (aoc) tomate cerise, basilic</em><strong>16.00€</strong></li>
-        <li><span>La Pizza du terroir</span><em>Tomate, mozza, saucisse, aubergine, provola fumé</em><strong>16.00€</strong></li>
-        <li><span>L’Amoureuse</span><em>Tomate, mozza, jambon cru di Parma, tomate cerise, roquette, burrata (aoc)</em><strong>19.00€</strong></li>
-        <li><span>La Bœuf</span><em>Tomate, mozza, viande hachée, œuf, roquette, parmesan</em><strong>19.00€</strong></li>
-        <li><span>La Sublime</span><em>Crème de cèpes, saucisse, bufala (aoc), tomate cerise</em><strong>19.00€</strong></li>
-        <li><span>La Carpaccio Burrata</span><em> Carpaccio de boeuf, roquette, burrata, parmesan</em><strong>20.00€</strong></li>
-        <li><span>La Burrata Pistachée</span><em>Créme de pistache, burrata, jambon cru (parma), éclats de pistache</em><strong>20.00€</strong></li>
-        <li><span>La Truffe</span><em>Crème de truffe, mozza, champignon, œuf, burrata truffée, huile truffée (lamelles de truffes + 6€)</em><strong>19.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Entrées -->
+      <div class="menu-category" id="entrees">
+        <div class="cat-header"><h3>🥗 Nos Entrées</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Salade verte</div></div><div class="item-price">4,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Duo de Bruschetta mix</div></div><div class="item-price">5,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Légumes grillés</div></div><div class="item-price">10,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Œuf truffé</div></div><div class="item-price">12,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Assiette charcuterie & fromage</div><div class="item-desc">1 personne</div></div><div class="item-price">13,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Carpaccio de bœuf et parmesan</div></div><div class="item-price">14,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Salade Caprese</div><div class="item-desc">Bufala, basilic, tomate</div></div><div class="item-price">14,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Spécial -->
-    <section class="menu-group">
-      <h2>💥 Pizza Spécial</h2>
-      <ul>
-        <li><span>La Fitness</span><em>Brésaola, philadelphia, noix</em><strong>20.00€</strong></li>
-        <li><span>La Estate</span><em>Créme fraiche, mozza, roquette, tomate cerise, avocat, saumon fumé, philadelphia</em><strong>20.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Classique -->
+      <div class="menu-category" id="classique">
+        <div class="cat-header"><h3>🍕 Pizza Classique</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Marinara</div><div class="item-desc">Tomate, ail, origan, basilic</div></div><div class="item-price">9,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Marinara Pesto</div><div class="item-desc">Tomate, pesto, basilic, origan</div></div><div class="item-price">11,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Margherita</div><div class="item-desc">Tomate, mozza, basilic</div></div><div class="item-price">11,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Napoli</div><div class="item-desc">Tomate, mozza, anchois, câpres</div></div><div class="item-price">14,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Diavola</div><div class="item-desc">Tomate, mozza, salami piquant, olives</div></div><div class="item-price">14,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Classique</div><div class="item-desc">Tomate, mozza, jambon, champignons</div></div><div class="item-price">14,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Végétarienne</div><div class="item-desc">Tomate, mozza, aubergine, courgette, poivrons</div></div><div class="item-price">15,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Quatre Saisons</div><div class="item-desc">Tomate, mozza, jambon, champignons, olives, artichaut</div></div><div class="item-price">15,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Italienne</div><div class="item-desc">Tomate, mozza, thon, oignons</div></div><div class="item-price">15,50€</div></div>
+        </div>
+      </div>
 
-    <!-- Calzone -->
-    <section class="menu-group">
-      <h2>🌙 Pizza calzone</h2>
-      <ul>
-        <li><span>La Classique</span><em>Tomate, mozza, jambon, œuf</em><strong>14.50€</strong></li>
-        <li><span>La Truffette</span><em>Crème de truffe, mozza, jambon, gorgonzola, provola fumée, huile truffée</em><strong>17.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Blanche -->
+      <div class="menu-category" id="blanche">
+        <div class="cat-header"><h3>🤍 Pizza Blanche</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Carbonara</div><div class="item-desc">Crème fraîche, œuf, pecorino, poivre, guanciale tostato (joue de porc séchée)</div></div><div class="item-price">14,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Chèvre</div><div class="item-desc">Crème fraîche, mozza, chèvre, miel</div></div><div class="item-price">14,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Quatre Fromages</div><div class="item-desc">Mozza, mascarpone, gorgonzola, parmesan</div></div><div class="item-price">15,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Montagnarde</div><div class="item-desc">Crème fraîche, raclette, patate, jambon</div></div><div class="item-price">15,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">L'Étoile Blanche</div><div class="item-desc">Crème fraîche, mozza, jambon, roquette, parmesan</div></div><div class="item-price">16,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Genova</div><div class="item-desc">Pesto, mozza, courgette, roquette, parmesan</div></div><div class="item-price">16,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Mortadelle</div><div class="item-desc">Mortadelle, roquette, burrata (AOC), tomate cerise</div></div><div class="item-price">17,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Provençale</div><div class="item-desc">Crème fraîche, viande hachée, mozza, poivrons grillés</div></div><div class="item-price">17,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Focacce -->
-    <section class="menu-group">
-      <h2>🥪 Focacce Farcie</h2>
-      <ul>
-        <li><span>Focaccia Zio</span><em>Crème truffée, mozza, jambon, œuf, parmesan, huile truffée</em><strong>18.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Exclusive -->
+      <div class="menu-category" id="exclusive">
+        <div class="cat-header"><h3>⭐ Pizza Exclusive</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Regina</div><div class="item-desc">Tomate, bufala (AOC), tomate cerise, basilic</div></div><div class="item-price">16,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Pizza du Terroir</div><div class="item-desc">Tomate, mozza, saucisse, aubergine, provola fumée</div></div><div class="item-price">16,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">L'Amoureuse</div><div class="item-desc">Tomate, mozza, jambon cru di Parma, tomate cerise, roquette, burrata (AOC)</div></div><div class="item-price">19,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Bœuf</div><div class="item-desc">Tomate, mozza, viande hachée, œuf, roquette, parmesan</div></div><div class="item-price">19,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Sublime</div><div class="item-desc">Crème de cèpes, saucisse, bufala (AOC), tomate cerise</div></div><div class="item-price">19,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Carpaccio Burrata</div><div class="item-desc">Carpaccio de bœuf, roquette, burrata, parmesan</div></div><div class="item-price">20,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Burrata Pistachée</div><div class="item-desc">Crème de pistache, burrata, jambon cru (Parma), éclats de pistache</div></div><div class="item-price">20,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Truffe</div><div class="item-desc">Crème de truffe, mozza, champignon, œuf, burrata truffée, huile truffée · Lamelles +6€</div></div><div class="item-price">19,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Desserts -->
-    <section class="menu-group">
-      <h2>🍰 Dessert fait maison</h2>
-      <ul>
-        <li><span>Glace 1 boule</span><em>+1€ chantilly</em><strong>2.50€</strong></li>
-        <li><span>Tiramisu (café)</span><strong>7.00€</strong></li>
-        <li><span>Tiramisu (fruits)</span><strong>7.00€</strong></li>
-        <li><span>Tiramisu (pistache)</span><strong>8.00€</strong></li>
-        <li><span>Petite calzone sucrée</span><em>Nutella, mascarpone</em><strong>7.00€</strong></li>
-        <li><span>Cannoli Sicialiani</span><strong>7.00€</strong></li>
-        <li><span>Pizza Nutella</span><strong>9.00€</strong></li>
-        <li><span>Bonet</span><em>Dessert du Piémont à l’Amaretto</em><strong>10.00€</strong></li>
-        <li><span>Café gourmand</span><strong>11.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Spécial -->
+      <div class="menu-category" id="special">
+        <div class="cat-header"><h3>💥 Pizza Spécial</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Fitness</div><div class="item-desc">Bresaola, philadelphia, noix</div></div><div class="item-price">20,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Estate</div><div class="item-desc">Crème fraîche, mozza, roquette, tomate cerise, avocat, saumon fumé, philadelphia</div></div><div class="item-price">20,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Cocktails -->
-    <section class="menu-group">
-      <h2>🍹 Cocktails</h2>
-      <ul>
-        <li><span>Prosecco</span><strong>5.00€</strong></li>
-        <li><span>Kir</span><em>framboise ou cassis</em><strong>6.00€</strong></li>
-        <li><span>Spritz: Aperol / Compari</span><strong>11.00€</strong></li>
-        <li><span>Spritz: Limoncello / Cassis / Mure</span><strong>12.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Calzone -->
+      <div class="menu-category" id="calzone">
+        <div class="cat-header"><h3>🌙 Pizza Calzone</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Classique</div><div class="item-desc">Tomate, mozza, jambon, œuf</div></div><div class="item-price">14,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">La Truffette</div><div class="item-desc">Crème de truffe, mozza, jambon, gorgonzola, provola fumée, huile truffée</div></div><div class="item-price">17,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Vins (verre / bouteille) -->
-    <section class="menu-group">
-      <h2>🍷 Nos vins</h2>
-      <h3>Vin blanc</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Chardonnay Toscana IGT</td><td>6.00€</td><td>27.50€</td></tr>
-      </table>
-      <h3>Vins rosés</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Rosato Trevenezie IGT</td><td>5.00€</td><td>22.50€</td></tr>
-      </table>
-      <h3>Vin rouge</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Lambrusco d’Emilia IGT</td><td>5.50€</td><td>25.00€</td></tr>
-        <tr><td>Primitivo Puglia</td><td>5.50€</td><td>25.00€</td></tr>
-        <tr><td>Nero d'avola</td><td>5.50€</td><td>35.00€</td></tr>
-      </table>
-      <h3>Vins d'excéption</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Barolo d'Alba</td><td></td><td>75.00€</td></tr>
-      </table>
-      <h3>Vin sucré</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Moscato d’Asti DOC</td><td>7.00€</td><td>30.00€</td></tr>
-      </table>
-      <h3>Vin Spumante</h3>
-      <table class="wines">
-        <tr><th></th><th><span class="icon-glass" aria-hidden="true"></span> Verre</th><th><span class="icon-bottle" aria-hidden="true"></span> Bouteille</th></tr>
-        <tr><td>Franciacorta Satèn</td><td></td><td>90.00€</td></tr>
-      </table>
-    </section>
+      <!-- Focacce -->
+      <div class="menu-category" id="focacce">
+        <div class="cat-header"><h3>🥪 Focacce Farcie</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Focaccia Zio</div><div class="item-desc">Crème truffée, mozza, jambon, œuf, parmesan, huile truffée</div></div><div class="item-price">18,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Boissons chaudes -->
-    <section class="menu-group">
-      <h2>☕ Boissons chaudes</h2>
-      <ul>
-        <li><span>Expresso</span><strong>2.00€</strong></li>
-        <li><span>Double expresso</span><strong>3.00€</strong></li>
-        <li><span>Thé</span><strong>3.00€</strong></li>
-        <li><span>Cappuccino</span><strong>3.50€</strong></li>
-      </ul>
-    </section>
+      <!-- Desserts -->
+      <div class="menu-category" id="desserts">
+        <div class="cat-header"><h3>🍰 Desserts faits maison</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Glace 1 boule</div><div class="item-desc">+1€ chantilly</div></div><div class="item-price">2,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Tiramisu café</div></div><div class="item-price">7,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Tiramisu fruits</div></div><div class="item-price">7,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Tiramisu pistache</div></div><div class="item-price">8,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Petite Calzone Sucrée</div><div class="item-desc">Nutella, mascarpone</div></div><div class="item-price">7,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Cannoli Siciliani</div></div><div class="item-price">7,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Pizza Nutella</div></div><div class="item-price">9,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Bonet</div><div class="item-desc">Dessert du Piémont à l'Amaretto</div></div><div class="item-price">10,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café Gourmand</div></div><div class="item-price">11,00€</div></div>
+        </div>
+      </div>
 
-    <!-- Digestifs -->
-    <section class="menu-group">
-      <h2>🥃 Nos digestifs</h2>
-      <ul>
-        <li><span>Amaro</span><strong>7.00€</strong></li>
-        <li><span>Limoncello</span><strong>7.00€</strong></li>
-      </ul>
-    </section>
+      <!-- Vins -->
+      <div class="menu-category" id="vins">
+        <div class="cat-header"><h3>🍷 Nos Vins Italiens</h3><div class="cat-line"></div></div>
 
-    <!-- Boissons -->
-    <section class="menu-group">
-      <h2>🥤 Boissons</h2>
-      <ul>
-    <li>
-      <span>Evian</span>
-      <strong><em>0,5L</em> 4.50€</strong>
-    </li>
-    <li>
-      <span>San Pellegrino</span>
-      <strong><em>0,5L</em> 4.50€</strong>
-    </li>
-    <li>
-      <span>Softs</span>
-      <em>Coca-Cola, Coca-Cola zéro, Ice Tea, Oasis, Sprite, Orangina, jus de fruit</em>
-      <strong>4.00€</strong>
-    </li>
-    <li>
-      <span>Moretti pression</span>
-      <strong><em>25cl</em> 4.00€</strong>
-      <strong><em>50cl</em> 7.00€</strong>
-    </li>
-    <li>
-      <span>Peroni</span>
-      <strong><em>33cl</em> 4.50€</strong>
-    </li>
-  </ul>
-    </section>
-  </main>
+        <div class="wine-section">
+          <div class="wine-title">🥂 Vin blanc</div>
+          <div class="wine-grid">
+            <div class="wine-cell wine-head">Vin</div><div class="wine-cell wine-head">Verre</div><div class="wine-cell wine-head">Bouteille</div>
+            <div class="wine-cell wine-name">Chardonnay Toscana IGT</div><div class="wine-cell wine-price gold">6,00€</div><div class="wine-cell wine-price gold">27,50€</div>
+          </div>
+        </div>
 
-  <footer class="foot">
-    <p>© Pizz'amore2.0 – Messery</p>
+        <div class="wine-section">
+          <div class="wine-title">🌸 Vins rosés</div>
+          <div class="wine-grid">
+            <div class="wine-cell wine-head">Vin</div><div class="wine-cell wine-head">Verre</div><div class="wine-cell wine-head">Bouteille</div>
+            <div class="wine-cell wine-name">Rosato Trevenezie IGT</div><div class="wine-cell wine-price gold">5,00€</div><div class="wine-cell wine-price gold">22,50€</div>
+          </div>
+        </div>
+
+        <div class="wine-section">
+          <div class="wine-title">🍷 Vins rouges</div>
+          <div class="wine-grid">
+            <div class="wine-cell wine-head">Vin</div><div class="wine-cell wine-head">Verre</div><div class="wine-cell wine-head">Bouteille</div>
+            <div class="wine-cell wine-name">Lambrusco d'Emilia IGT</div><div class="wine-cell wine-price gold">5,50€</div><div class="wine-cell wine-price gold">25,00€</div>
+            <div class="wine-cell wine-name">Primitivo Puglia</div><div class="wine-cell wine-price gold">5,50€</div><div class="wine-cell wine-price gold">25,00€</div>
+            <div class="wine-cell wine-name">Nero d'Avola</div><div class="wine-cell wine-price gold">5,50€</div><div class="wine-cell wine-price gold">35,00€</div>
+          </div>
+        </div>
+
+        <div class="wine-section">
+          <div class="wine-title">✨ Vins d'exception</div>
+          <div class="wine-grid">
+            <div class="wine-cell wine-head">Vin</div><div class="wine-cell wine-head">Verre</div><div class="wine-cell wine-head">Bouteille</div>
+            <div class="wine-cell wine-name">Barolo d'Alba</div><div class="wine-cell wine-price">—</div><div class="wine-cell wine-price gold">75,00€</div>
+          </div>
+        </div>
+
+        <div class="wine-section">
+          <div class="wine-title">🍬 Vin sucré & Spumante</div>
+          <div class="wine-grid">
+            <div class="wine-cell wine-head">Vin</div><div class="wine-cell wine-head">Verre</div><div class="wine-cell wine-head">Bouteille</div>
+            <div class="wine-cell wine-name">Moscato d'Asti DOC</div><div class="wine-cell wine-price gold">7,00€</div><div class="wine-cell wine-price gold">30,00€</div>
+            <div class="wine-cell wine-name">Franciacorta Satèn</div><div class="wine-cell wine-price">—</div><div class="wine-cell wine-price gold">90,00€</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cocktails -->
+      <div class="menu-category" id="cocktails">
+        <div class="cat-header"><h3>🍹 Cocktails & Apéritifs</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Prosecco</div></div><div class="item-price">5,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Kir</div><div class="item-desc">Framboise ou cassis</div></div><div class="item-price">6,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Spritz Aperol / Campari</div></div><div class="item-price">11,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Spritz Limoncello / Cassis / Mûre</div></div><div class="item-price">12,00€</div></div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <div class="cat-header"><h3>🥃 Digestifs</h3><div class="cat-line"></div></div>
+          <div class="menu-grid">
+            <div class="menu-item"><div class="item-info"><div class="item-name">Amaro</div></div><div class="item-price">7,00€</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Limoncello</div></div><div class="item-price">7,00€</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boissons -->
+      <div class="menu-category" id="boissons">
+        <div class="cat-header"><h3>☕ Boissons & Cafés</h3><div class="cat-line"></div></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><div class="item-name">Expresso</div></div><div class="item-price">2,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Double expresso</div></div><div class="item-price">3,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Thé</div></div><div class="item-price">3,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Cappuccino</div></div><div class="item-price">3,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Evian</div><div class="item-desc">0,5L</div></div><div class="item-price">4,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">San Pellegrino</div><div class="item-desc">0,5L</div></div><div class="item-price">4,50€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Softs</div><div class="item-desc">Coca-Cola, Zéro, Ice Tea, Oasis, Sprite, Orangina, jus de fruit</div></div><div class="item-price">4,00€</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Moretti pression</div><div class="item-desc">25cl · 4,00€ &nbsp;|&nbsp; 50cl · 7,00€</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Peroni</div><div class="item-desc">33cl</div></div><div class="item-price">4,50€</div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 <a href="index.html">Pizz'Amore</a> — <a href="Messery.html">Messery</a> · <a href="messery-emporter.html">Voir la carte à emporter</a></p>
   </footer>
+
 </body>
 </html>

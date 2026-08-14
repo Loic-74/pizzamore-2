@@ -1,62 +1,301 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pizz'amore2.0 – Messery</title>
-  <meta name="description" content="Pizz'amore2.0 Messery – Pizza au feu de bois, pâtes fraîches. 4 Rue du Véret, 74140 Messery." />
-  <link href="style-messery.css" rel="stylesheet">
-  <link href="style-responsive.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pizz'Amore 2.0 Messery — Restaurant pizza artisanale. 4 Rue du Véret, 74140 Messery. Sur place et à emporter." />
+  <title>Pizz'Amore 2.0 — Messery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #d4a843; --gold-light: #f0c96a; --red: #c0392b; --orange: #e8570a;
+      --dark: #0d0604; --dark2: #130a05; --dark3: #1c1008; --card: #18100a;
+      --border: rgba(212,168,67,0.2); --text: #f5ede0; --muted: #9e9282;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); opacity:0.3; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(8,4,2,0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); text-decoration: none; text-shadow: 0 0 20px rgba(212,168,67,0.35); }
+    .nav-back { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+
+    .hero {
+      height: 55vh; min-height: 400px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 0 2rem;
+      position: relative;
+      background:
+        linear-gradient(to bottom, rgba(14,14,14,0.35) 0%, rgba(14,14,14,0.88) 100%),
+        url('https://www.pizzamore74.fr/img/messery-banner-full.jpg') center/cover no-repeat,
+        linear-gradient(135deg, #1a1a1a, #2a1a1a);
+    }
+    .hero-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 2px; margin-bottom: 1.2rem; font-weight: 500; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
+    .hero-meta-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #c0b8a8; }
+
+    .info-strip { background: var(--dark2); border-top: 1px solid rgba(212,168,67,0.12); border-bottom: 1px solid rgba(212,168,67,0.12); }
+    .info-strip .container { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .info-block { padding: 2rem 1.5rem; text-align: center; border-right: 1px solid rgba(212,168,67,0.1); }
+    .info-block:last-child { border-right: none; }
+    .info-block-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .info-block-label { font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.3rem; }
+    .info-block-value { font-size: 0.88rem; color: var(--text); font-weight: 500; line-height: 1.5; }
+    .info-block-sub { font-size: 0.76rem; color: var(--muted); margin-top: 0.2rem; }
+
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.4rem); margin-bottom: 0.8rem; }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .divider { width: 56px; height: 2px; background: linear-gradient(to right, var(--gold), var(--orange), transparent); margin-bottom: 1.5rem; border-radius: 2px; }
+
+    /* SERVICE CARDS */
+    .services-section { background: var(--dark); }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .service-card {
+      background: var(--card); border: 1px solid rgba(212,168,67,0.15); border-radius: 8px;
+      overflow: hidden; text-decoration: none; color: inherit;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      display: block;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.5); border-color: var(--gold); }
+    .service-card-header {
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .sc-place { background: linear-gradient(135deg, #1e1010 0%, #2d1515 100%); }
+    .sc-take { background: linear-gradient(135deg, #0e1a1a 0%, #152828 100%); }
+    .service-card-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .service-card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .service-card-header p { color: var(--muted); font-size: 0.88rem; }
+    .service-card-body { padding: 1.5rem 2rem; border-top: 1px solid rgba(212,168,67,0.12); }
+    .sc-tag { display: inline-block; background: var(--red); color: #fff; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2px; font-weight: 600; margin-bottom: 0.8rem; }
+    .sc-details { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .sc-detail { font-size: 0.83rem; color: var(--muted); display: flex; gap: 0.5rem; }
+    .sc-detail strong { color: var(--text); }
+    .sc-cta { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold); font-size: 0.85rem; font-weight: 600; }
+    .sc-cta-arrow { transition: transform 0.25s; }
+    .service-card:hover .sc-cta-arrow { transform: translateX(4px); }
+
+    /* SPECIALS */
+    .specials { background: var(--dark2); }
+    .specials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .special-item { background: var(--dark3); border: 1px solid rgba(212,168,67,0.15); border-radius: 6px; padding: 1.5rem; text-align: center; }
+    .special-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .special-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--gold); }
+    .special-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* MAP */
+    .map-section { background: var(--dark); padding: 4rem 2rem; }
+    .map-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
+    .map-info h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .map-details { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .map-detail { display: flex; align-items: flex-start; gap: 0.8rem; }
+    .map-detail-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .map-detail-text strong { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 0.1rem; }
+    .map-detail-text span { color: var(--muted); font-size: 0.82rem; }
+    .map-frame { border-radius: 6px; overflow: hidden; border: 1px solid rgba(212,168,67,0.15); }
+    .map-frame iframe { display: block; width: 100%; height: 340px; border: none; filter: grayscale(30%); }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 3px; font-weight: 600; font-size: 0.88rem; letter-spacing: 0.5px; text-decoration: none; cursor: pointer; border: none; transition: all 0.28s ease; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #e8a820); color: #0d0604; }
+    .btn-gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(212,168,67,0.4); }
+
+    footer { background: #080402; padding: 2.5rem 2rem; border-top: 1px solid rgba(212,168,67,0.12); text-align: center; position: relative; }
+    footer::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),var(--orange),var(--gold),transparent); opacity:0.5; }
+    footer p { color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .info-strip .container { grid-template-columns: 1fr 1fr; }
+      .info-block { border-right: none; border-bottom: 1px solid rgba(212,168,67,0.12); }
+      .services-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+      .specials-grid { grid-template-columns: 1fr 1fr; }
+      .map-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .specials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="back" href="index.html">⟵ Accueil</a>
-    <h1>Pizz'amore2.0 – Messery</h1>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Pizz'Amore</a>
+    <a href="index.html" class="nav-back">← Retour à l'accueil</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">Restaurant · Messery</div>
+    <h1>Pizz'Amore<br><em>Messery 2.0</em></h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">📍 4 Rue du Véret, 74140 Messery</div>
+      <div class="hero-meta-item">🕒 Mar – Sam · 12h–14h & 18h30–22h</div>
+      <div class="hero-meta-item">📞 07 65 23 26 37</div>
+    </div>
   </header>
 
-  <main class="wrapper">
-    <section class="contact-card">
-      <div class="contact-text">
-        <p class="addr">📍 4 Rue du Véret, 74140 Messery</p>
-        <p class="hours">🕒 12h00–14h00 & 18h30–22h00 <strong>(Mardi → Samedi)</strong></p>
-        <p class="hours">🕒 18h30–22h00 <strong>(Dimanche)</strong></p>
-        <p class="hours">🕒 19h00-21h30 <strong>Cuisine sur place</strong></p>
-        <p class="tel"><a href="tel:0765232637">📞 07 65 23 26 37</a></p>
-        <p class="maps"><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=Pizz%27amore2.0%2C%204%20Rue%20du%20V%C3%A9ret%2C%2074140%20Messery">🧭 Voir sur Google Maps</a></p>
-        <p>🍲 Lasagne tout les samedis</p>
+  <div class="info-strip">
+    <div class="container">
+      <div class="info-block">
+        <div class="info-block-icon">🍽️</div>
+        <div class="info-block-label">Sur place</div>
+        <div class="info-block-value">Cuisine & salle</div>
+        <div class="info-block-sub">Service complet</div>
       </div>
-      <div class="mini-map">
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Pizz%27amore2.0%2C%204%20Rue%20du%20V%C3%A9ret%2C%2074140%20Messery">
-          <iframe title="Carte Messery" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Pizz%27amore2.0%2C%204%20Rue%20du%20V%C3%A9ret%2C%2074140%20Messery&output=embed"></iframe>
-        </a>
-        
+      <div class="info-block">
+        <div class="info-block-icon">🕒</div>
+        <div class="info-block-label">Horaires</div>
+        <div class="info-block-value">Midi & soir</div>
+        <div class="info-block-sub">Mar–Sam · Dim soir</div>
       </div>
-      
-    </section>
-
-    <section class="quick">
-      <h2>Accès rapides</h2>
-      <div class="btns">
-        <a class="btn primary" href="messery-sur-place.html">🍽️ Sur place</a>
-        <a class="btn" href="messery-emporter.html">🥡 À emporter</a>
+      <div class="info-block">
+        <div class="info-block-icon">🍲</div>
+        <div class="info-block-label">Spécial samedi</div>
+        <div class="info-block-value">Lasagnes maison</div>
+        <div class="info-block-sub">Tous les samedis</div>
       </div>
-    </section>
-
-    <section class="photo"> 
-  <h2>Notre restaurant</h2>
-  <div class="photo-encart">
-    <img src="img/messery-banner-full.jpg" alt="Façade du restaurant Pizz'Amore 2.0 à Messery">
+      <div class="info-block">
+        <div class="info-block-icon">📞</div>
+        <div class="info-block-label">Contact</div>
+        <div class="info-block-value"><a href="tel:0765232637" style="color:var(--text);text-decoration:none;">07 65 23 26 37</a></div>
+        <div class="info-block-sub">Réservation & infos</div>
+      </div>
+    </div>
   </div>
-</section>
 
-    <section class="menu">
-      <h2>Notre carte – Messery</h2>
-      <p class="muted">Retrouvez la carte complète selon le service : <a href="messery-sur-place.html">Sur place</a> ou <a href="messery-emporter.html">À emporter</a>.</p>
-    </section>
-  </main>
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-label">Choisissez votre formule</div>
+      <h2 class="section-title">Comment <em>souhaitez-vous</em><br>dîner ce soir ?</h2>
+      <div class="divider"></div>
+      <div class="services-grid">
 
-  <footer class="foot">
-    <p>© Pizz'amore2.0 – Messery</p>
+        <a href="messery-sur-place.html" class="service-card">
+          <div class="service-card-header sc-place">
+            <span class="service-card-icon">🍽️</span>
+            <h3>Sur place</h3>
+            <p>Profitez de notre salle, de nos vins italiens et d'une expérience gastronomique complète</p>
+          </div>
+          <div class="service-card-body">
+            <span class="sc-tag">Restaurant</span>
+            <div class="sc-details">
+              <div class="sc-detail">🕒 <strong>12h–14h & 18h30–22h</strong> · Mar – Sam</div>
+              <div class="sc-detail">🕒 <strong>18h30–22h</strong> · Dimanche</div>
+              <div class="sc-detail">🍷 <strong>Vins italiens, cocktails & digestifs</strong></div>
+              <div class="sc-detail">🥗 <strong>Entrées, desserts, café gourmand</strong></div>
+            </div>
+            <div class="sc-cta">Voir la carte sur place <span class="sc-cta-arrow">→</span></div>
+          </div>
+        </a>
+
+        <a href="messery-emporter.html" class="service-card">
+          <div class="service-card-header sc-take">
+            <span class="service-card-icon">🥡</span>
+            <h3>À emporter</h3>
+            <p>Commandez vos pizzas préférées et dégustez-les où vous voulez</p>
+          </div>
+          <div class="service-card-body">
+            <span class="sc-tag">À emporter</span>
+            <div class="sc-details">
+              <div class="sc-detail">🕒 <strong>12h–14h & 18h30–22h</strong> · Mar – Sam</div>
+              <div class="sc-detail">🕒 <strong>18h30–22h</strong> · Dimanche</div>
+              <div class="sc-detail">🍕 <strong>Même carte complète</strong> · Pizzas & desserts</div>
+              <div class="sc-detail">📞 <strong>Commandez à l'avance</strong> au 07 65 23 26 37</div>
+            </div>
+            <div class="sc-cta">Voir la carte à emporter <span class="sc-cta-arrow">→</span></div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALS -->
+  <section class="specials">
+    <div class="container">
+      <div class="section-label">Nos spécialités</div>
+      <h2 class="section-title">Ce qui nous <em>distingue</em></h2>
+      <div class="divider"></div>
+      <div class="specials-grid">
+        <div class="special-item">
+          <div class="special-icon">⚡</div>
+          <div class="special-title">Four électrique</div>
+          <div class="special-desc">Cuisson artisanale maîtrisée pour une pâte parfaite — croustillante à l'extérieur, moelleuse à l'intérieur.</div>
+        </div>
+        <div class="special-item">
+          <div class="special-icon">🍲</div>
+          <div class="special-title">Lasagnes du samedi</div>
+          <div class="special-desc">Chaque samedi, découvrez nos lasagnes fraîches préparées avec soin selon la tradition du nord de l'Italie.</div>
+        </div>
+        <div class="special-item">
+          <div class="special-icon">🍷</div>
+          <div class="special-title">Cave italienne</div>
+          <div class="special-desc">Sélection de vins italiens soigneusement choisis : Barolo d'Alba, Franciacorta, Primitivo Puglia et bien d'autres.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-grid">
+        <div class="map-info">
+          <div class="section-label">Nous trouver</div>
+          <h2>Pizz'Amore 2.0 <em style="color:var(--gold);font-style:italic;">Messery</em></h2>
+          <div class="map-details">
+            <div class="map-detail">
+              <div class="map-detail-icon">📍</div>
+              <div class="map-detail-text">
+                <strong>4 Rue du Véret, 74140 Messery</strong>
+                <span>Haute-Savoie</span>
+              </div>
+            </div>
+            <div class="map-detail">
+              <div class="map-detail-icon">🕒</div>
+              <div class="map-detail-text">
+                <strong>Mardi – Samedi · 12h–14h & 18h30–22h</strong>
+                <span>Dimanche · 18h30–22h · Fermé le lundi</span>
+              </div>
+            </div>
+            <div class="map-detail">
+              <div class="map-detail-icon">📞</div>
+              <div class="map-detail-text">
+                <strong>07 65 23 26 37</strong>
+                <span>Réservation et commandes à emporter</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps?q=Pizz%27amore2.0%2C%204%20Rue%20du%20V%C3%A9ret%2C%2074140%20Messery" target="_blank" class="btn btn-gold">
+            🧭 Itinéraire Google Maps
+          </a>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Pizz%27amore2.0%2C%204%20Rue%20du%20V%C3%A9ret%2C%2074140%20Messery&output=embed" allowfullscreen loading="lazy" title="Carte Pizz'Amore Messery"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 <a href="index.html">Pizz'Amore</a> — Messery · <a href="Massongy.html">Voir aussi Massongy</a></p>
   </footer>
+
 </body>
 </html>

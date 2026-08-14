@@ -1,40 +1,657 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pizzeria – Choisissez votre ville</title>
-  <meta name="description" content="Choisissez votre ville : Massongy ou Messery – Pizzeria artisanale au feu de bois." />
-  <link href="style.css" rel="stylesheet">
-  <link href="style-responsive.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pizz'Amore — Pizzeria artisanale. Massongy & Messery, Haute-Savoie." />
+  <title>Pizz'Amore — Pizzeria Artisanale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #d4a843;
+      --gold-light: #f0c96a;
+      --gold-dim: rgba(212,168,67,0.12);
+      --red: #c0392b;
+      --red-glow: rgba(192,57,43,0.35);
+      --orange: #e8570a;
+      --orange-glow: rgba(232,87,10,0.2);
+      --dark: #0d0604;
+      --dark2: #130a05;
+      --dark3: #1c1008;
+      --card: #18100a;
+      --border: rgba(212,168,67,0.2);
+      --text: #f5ede0;
+      --muted: #9e9282;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(8,4,2,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 24px rgba(212,168,67,0.4);
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      letter-spacing: 0.5px; text-transform: uppercase; font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(to bottom, rgba(13,6,4,0.38) 0%, rgba(13,6,4,0.75) 55%, var(--dark) 100%),
+        radial-gradient(ellipse at 65% 38%, rgba(192,57,43,0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 18% 65%, rgba(232,87,10,0.35) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 90%, rgba(212,168,67,0.18) 0%, transparent 40%),
+        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,168,67,0.12);
+      border: 1px solid rgba(212,168,67,0.5);
+      color: var(--gold);
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.45rem 1.4rem; border-radius: 30px; margin-bottom: 1.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      line-height: 1.08; font-weight: 700;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.6);
+    }
+    .hero h1 em {
+      color: var(--gold); font-style: italic;
+      text-shadow: 0 0 40px rgba(212,168,67,0.5);
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: #d8cfc0; max-width: 480px;
+      margin: 0 auto 3rem; font-weight: 300; letter-spacing: 0.3px;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2.2rem; border-radius: 30px; font-weight: 600;
+      font-size: 0.9rem; letter-spacing: 0.5px; text-decoration: none;
+      cursor: pointer; border: none; transition: all 0.28s ease;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #e8a820); color: #0d0604; }
+    .btn-gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,168,67,0.45); }
+    .btn-outline {
+      background: rgba(245,237,224,0.08); color: var(--text);
+      border: 1px solid rgba(245,237,224,0.3);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); background: rgba(212,168,67,0.1); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(212,168,67,0.7); font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; position: relative; }
+    .container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 3.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .divider {
+      width: 56px; height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--orange), transparent);
+      margin-bottom: 1.5rem; border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--dark2);
+    }
+    .about::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 5% 50%, rgba(232,87,10,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 95% 20%, rgba(192,57,43,0.15) 0%, transparent 45%);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px;
+      display: block;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,168,67,0.12);
+    }
+    .about-img-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: linear-gradient(135deg, var(--gold), #e8a820); color: #0d0604;
+      padding: 1.2rem 1.5rem; border-radius: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; text-align: center; line-height: 1.3;
+      box-shadow: 0 12px 32px rgba(212,168,67,0.4);
+    }
+    .about-img-badge span { display: block; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 0.2rem; }
+    .about-text p { color: #c0b4a0; margin-bottom: 1.2rem; font-size: 0.97rem; }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 2rem;
+    }
+    .feature {
+      background: linear-gradient(135deg, rgba(28,16,8,0.9), rgba(24,12,6,0.9));
+      border: 1px solid rgba(212,168,67,0.18);
+      padding: 1rem 1.2rem; border-radius: 8px;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .feature::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--orange), transparent);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .feature:hover { border-color: rgba(212,168,67,0.4); transform: translateY(-2px); }
+    .feature:hover::before { opacity: 1; }
+    .feature-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .feature-title { font-weight: 600; font-size: 0.88rem; color: var(--gold); margin-bottom: 0.2rem; }
+    .feature-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── LOCATIONS ── */
+    .locations {
+      background: var(--dark);
+    }
+    .locations::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 75% 60%, rgba(192,57,43,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 25% 30%, rgba(212,168,67,0.08) 0%, transparent 50%);
+    }
+    .locations-header { text-align: center; margin-bottom: 3.5rem; }
+    .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .loc-card {
+      background: var(--card);
+      border: 1px solid rgba(212,168,67,0.15);
+      border-radius: 10px; overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+      text-decoration: none; color: inherit;
+      display: block;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    .loc-card:hover { transform: translateY(-8px); box-shadow: 0 28px 60px rgba(0,0,0,0.6), 0 0 0 1px var(--gold); border-color: var(--gold); }
+    .loc-card-img-wrap { overflow: hidden; position: relative; }
+    .loc-card-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(13,6,4,0.7) 100%);
+    }
+    .loc-card-img {
+      width: 100%; height: 240px; object-fit: cover;
+      display: block; transition: transform 0.6s ease;
+      background: linear-gradient(135deg, #1c1008, #2d1a08);
+    }
+    .loc-card:hover .loc-card-img { transform: scale(1.06); }
+    .loc-card-body { padding: 1.8rem; }
+    .loc-card-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--red), #8b1a0f);
+      color: #fff;
+      font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border-radius: 30px; font-weight: 600; margin-bottom: 0.8rem;
+    }
+    .loc-card-body h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      margin-bottom: 0.6rem; color: var(--text);
+    }
+    .loc-card-body p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.2rem; line-height: 1.6; }
+    .loc-info { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .loc-info-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.84rem; color: var(--muted); }
+    .loc-info-item strong { color: var(--text); }
+    .loc-cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--gold); font-size: 0.85rem; font-weight: 600;
+    }
+    .loc-cta-arrow { transition: transform 0.25s; }
+    .loc-card:hover .loc-cta-arrow { transform: translateX(5px); }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--dark2);
+    }
+    .reviews::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 80%, rgba(232,87,10,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(212,168,67,0.1) 0%, transparent 45%);
+    }
+    .reviews-header { text-align: center; margin-bottom: 1rem; }
+    .reviews-stars-row {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .big-stars { color: #f5c030; font-size: 1.5rem; letter-spacing: 4px; text-shadow: 0 0 16px rgba(245,192,48,0.5); }
+    .big-score { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text); }
+    .big-count { color: var(--muted); font-size: 0.85rem; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .review-card {
+      background: linear-gradient(145deg, #1c1108, #160e06);
+      border: 1px solid rgba(212,168,67,0.15);
+      border-radius: 10px; padding: 1.8rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .review-card::before {
+      content: '"'; position: absolute; top: -0.5rem; left: 1rem;
+      font-family: 'Playfair Display', serif; font-size: 6rem; color: rgba(212,168,67,0.08);
+      line-height: 1; pointer-events: none;
+    }
+    .review-card:hover { transform: translateY(-5px); border-color: rgba(212,168,67,0.35); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+    .review-stars { color: #f5c030; font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 0.8rem; text-shadow: 0 0 8px rgba(245,192,48,0.4); }
+    .review-text {
+      color: #c8bfaa; font-size: 0.92rem; line-height: 1.75;
+      font-style: italic; margin-bottom: 1.2rem;
+    }
+    .review-author { display: flex; align-items: center; gap: 0.8rem; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(192,57,43,0.4);
+    }
+    .review-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .review-meta { font-size: 0.76rem; color: var(--muted); }
+
+    /* Alternate avatar colors */
+    .review-card:nth-child(2) .review-avatar { background: linear-gradient(135deg, #6a3d9a, #4a1a7a); box-shadow: 0 4px 12px rgba(106,61,154,0.4); }
+    .review-card:nth-child(3) .review-avatar { background: linear-gradient(135deg, #1a7a4a, #0e5530); box-shadow: 0 4px 12px rgba(26,122,74,0.4); }
+    .review-card:nth-child(4) .review-avatar { background: linear-gradient(135deg, #c07020, #8a4a10); box-shadow: 0 4px 12px rgba(192,112,32,0.4); }
+    .review-card:nth-child(5) .review-avatar { background: linear-gradient(135deg, #1a4a8a, #0e2a5a); box-shadow: 0 4px 12px rgba(26,74,138,0.4); }
+    .review-card:nth-child(6) .review-avatar { background: linear-gradient(135deg, #8a1a4a, #5a0e2e); box-shadow: 0 4px 12px rgba(138,26,74,0.4); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #8b1a0f 0%, #c0392b 40%, #e8570a 100%);
+      padding: 6rem 2rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+    .cta-band::after {
+      content: '🍕'; position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+      font-size: 8rem; opacity: 0.08; pointer-events: none;
+      animation: spinPizza 20s linear infinite;
+    }
+    @keyframes spinPizza { from{transform:translateY(-50%) rotate(0deg)} to{transform:translateY(-50%) rotate(360deg)} }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1rem; color: #fff;
+      position: relative; z-index: 1;
+    }
+    .cta-band p { color: rgba(255,255,255,0.85); max-width: 480px; margin: 0 auto 2rem; font-size: 0.97rem; position: relative; z-index: 1; }
+    .btn-white { background: #fff; color: var(--red); font-weight: 700; position: relative; z-index: 1; }
+    .btn-white:hover { background: #fff8f0; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080402; padding: 3rem 2rem;
+      border-top: 1px solid rgba(212,168,67,0.12);
+      position: relative;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--orange), var(--gold), transparent);
+      opacity: 0.5;
+    }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-brand .logo {
+      font-family: 'Playfair Display', serif; font-size: 1.7rem;
+      color: var(--gold); margin-bottom: 0.8rem;
+      text-shadow: 0 0 24px rgba(212,168,67,0.3);
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; max-width: 300px; }
+    .footer-col h4 {
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col li { color: var(--muted); font-size: 0.85rem; }
+    .footer-col a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1120px; margin: 2rem auto 0;
+      border-top: 1px solid rgba(212,168,67,0.1); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 0.78rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid, .locations-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img-badge { right: 0; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .about-features { grid-template-columns: 1fr; }
+      .cta-band::after { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <div class="bg">
-    <div class="img3" aria-hidden="true"></div>
-  </div>
-  <div class="overlay" aria-hidden="true"></div>
 
-  <main class="container" role="main">
-    <section class="card" aria-labelledby="titre">
-      <h1 id="titre">Où désirez‑vous déguster nos plats&nbsp;?</h1>
-      <p class="lead">Choisissez votre ville pour voir les informations, horaires et la carte.</p>
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Pizz'Amore</a>
+    <div class="nav-links">
+      <a href="#about">Notre histoire</a>
+      <a href="#locations">Nos adresses</a>
+      <a href="#avis">Avis clients</a>
+    </div>
+  </nav>
 
-      <div class="choices" role="list">
-        <a class="choice" role="listitem" href="Massongy.html">
-          <span class="label">À Massongy</span>
-          <span class="pin">📍</span>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">Pizzeria artisanale · Haute-Savoie</div>
+    <h1>La <em>vraie</em> pizza<br>artisanale</h1>
+    <p class="hero-sub">Pâtes fraîches, ingrédients sélectionnés avec soin, cuisson artisanale. Deux adresses en Haute-Savoie pour vous régaler.</p>
+    <div class="hero-ctas">
+      <a href="#locations" class="btn btn-gold">Choisir mon adresse</a>
+      <a href="#avis" class="btn btn-outline">Lire les avis</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Défiler
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80"
+            alt="Pizza artisanale"
+            class="about-img"
+          />
+          <div class="about-img-badge">
+            🍕 Cuisson artisanale
+            <span>Tradition italienne</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-label">Notre philosophie</div>
+          <h2 class="section-title">Fait avec <em>passion</em><br>depuis le premier jour</h2>
+          <div class="divider"></div>
+          <p>Chez Pizz'Amore, chaque pizza est une déclaration d'amour à la gastronomie italienne. Nous travaillons exclusivement des ingrédients de qualité, sélectionnés avec soin : farine de caractère, tomates San Marzano, mozzarella di bufala AOC, charcuteries importées d'Italie.</p>
+          <p>Nos pâtes sont travaillées à la main chaque jour, et cuites avec soin pour révéler des saveurs authentiques. Deux styles de pizza vous attendent : la classique moelleuse (~29cm) et la ruota di carro fine et croustillante (~35cm).</p>
+          <div class="about-features">
+            <div class="feature">
+              <div class="feature-icon">🍕</div>
+              <div class="feature-title">Pâte maison</div>
+              <div class="feature-desc">Préparée et travaillée chaque jour</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🔥</div>
+              <div class="feature-title">Cuisson maîtrisée</div>
+              <div class="feature-desc">Four à gaz au foodtruck, électrique au restaurant</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🇮🇹</div>
+              <div class="feature-title">Produits italiens</div>
+              <div class="feature-desc">Importés directement d'Italie</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🌿</div>
+              <div class="feature-title">Ingrédients frais</div>
+              <div class="feature-desc">Légumes et herbes de saison</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="locations" id="locations">
+    <div class="container">
+      <div class="locations-header">
+        <div class="section-label">Deux adresses</div>
+        <h2 class="section-title">Où désirez-vous<br>nous <em>retrouver</em> ?</h2>
+        <div class="divider" style="margin: 0 auto 1rem;"></div>
+        <p style="color:var(--muted);max-width:460px;margin:0 auto;font-size:0.95rem;">Foodtruck à Massongy, restaurant & sur place à Messery. Choisissez votre adresse pour consulter la carte et les horaires.</p>
+      </div>
+      <div class="locations-grid">
+
+        <!-- MASSONGY -->
+        <a href="Massongy.html" class="loc-card">
+          <img src="https://www.pizzamore74.fr/img/massongy-banner.jpg" alt="Foodtruck Pizz'Amore Massongy" class="loc-card-img" onerror="this.style.background='linear-gradient(135deg,#1e1e1e,#2d2d2d)';this.style.height='240px'" />
+          <div class="loc-card-body">
+            <span class="loc-card-tag">Foodtruck</span>
+            <h3>Massongy</h3>
+            <p>Notre foodtruck au cœur du village. Pizzas artisanales à emporter, du mardi au dimanche dès 18h.</p>
+            <div class="loc-info">
+              <div class="loc-info-item">📍 <span><strong>2 Rte de l'Église</strong>, 74140 Massongy</span></div>
+              <div class="loc-info-item">🕒 <span>Mar → Dim · <strong>18h – 22h</strong></span></div>
+              <div class="loc-info-item">📞 <span><strong>06 67 54 28 76</strong></span></div>
+              <div class="loc-info-item">💰 <span><strong>Pizzas mercredis à 10€</strong> avec le symbole 🍕</span></div>
+            </div>
+            <div class="loc-cta">Voir la carte <span class="loc-cta-arrow">→</span></div>
+          </div>
         </a>
-        <a class="choice" role="listitem" href="Messery.html">
-          <span class="label">À Messery</span>
-          <span class="pin">📍</span>
+
+        <!-- MESSERY -->
+        <a href="Messery.html" class="loc-card">
+          <img src="https://www.pizzamore74.fr/img/messery-banner-full.jpg" alt="Restaurant Pizz'Amore 2.0 Messery" class="loc-card-img" onerror="this.style.background='linear-gradient(135deg,#1e1e1e,#2d2d2d)';this.style.height='240px'" />
+          <div class="loc-card-body">
+            <span class="loc-card-tag">Restaurant</span>
+            <h3>Messery</h3>
+            <p>Notre restaurant, avec service sur place et carte enrichie. Lasagnes le samedi, entrées, vins italiens et desserts faits maison.</p>
+            <div class="loc-info">
+              <div class="loc-info-item">📍 <span><strong>4 Rue du Véret</strong>, 74140 Messery</span></div>
+              <div class="loc-info-item">🕒 <span>Mar → Sam · <strong>12h–14h & 18h30–22h</strong></span></div>
+              <div class="loc-info-item">📞 <span><strong>07 65 23 26 37</strong></span></div>
+              <div class="loc-info-item">🍲 <span><strong>Lasagnes maison</strong> tous les samedis</span></div>
+            </div>
+            <div class="loc-cta">Voir la carte <span class="loc-cta-arrow">→</span></div>
+          </div>
         </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="avis">
+    <div class="container">
+      <div class="reviews-header">
+        <div class="section-label">Avis clients</div>
+        <h2 class="section-title">Ce que disent<br>nos <em>gourmands</em></h2>
+        <div class="divider" style="margin: 0 auto 1.5rem;"></div>
+      </div>
+      <div class="reviews-stars-row">
+        <div class="big-stars">★★★★★</div>
+        <div class="big-score">4.9</div>
+        <div class="big-count">· Plus de 200 avis Google</div>
       </div>
 
-      <div class="foot" aria-label="mentions">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Pizza faites avec amour · Pâtes fraîches · Ingrédients de qualité</span>
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">La meilleure pizza de toute la région, sans hésiter. La pâte est absolument incroyable — croustillante à l'extérieur, moelleuse à l'intérieur. On revient toutes les semaines !</p>
+          <div class="review-author">
+            <div class="review-avatar">SM</div>
+            <div>
+              <div class="review-name">Sophie M.</div>
+              <div class="review-meta">Massongy · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Un véritable goût d'Italie en Haute-Savoie ! La Burrata Pistachée est un chef-d'œuvre. Les ingrédients sont d'une fraîcheur irréprochable. Le service est chaleureux et le cadre très agréable.</p>
+          <div class="review-author">
+            <div class="review-avatar">TR</div>
+            <div>
+              <div class="review-name">Thomas R.</div>
+              <div class="review-meta">Messery · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Nous avons testé la Truffe et l'Amoureuse… difficile de dire laquelle était la meilleure. Les desserts faits maison, notamment le tiramisu à la pistache, sont à tomber. À refaire absolument !</p>
+          <div class="review-author">
+            <div class="review-avatar">IC</div>
+            <div>
+              <div class="review-name">Isabelle C.</div>
+              <div class="review-meta">Messery · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Le foodtruck de Massongy est une pépite ! On commande systématiquement la pizza du mercredi à 10€, mais toute la carte vaut le détour. Cuisson parfaite, garnitures généreuses. Bravo !</p>
+          <div class="review-author">
+            <div class="review-avatar">MD</div>
+            <div>
+              <div class="review-name">Marc D.</div>
+              <div class="review-meta">Massongy · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">La carte est vraiment originale avec des pizzas qu'on ne voit nulle part ailleurs. La Montagnarde avec raclette et patates en hiver, c'est le bonheur pur. Personnel souriant et accueillant.</p>
+          <div class="review-author">
+            <div class="review-avatar">CB</div>
+            <div>
+              <div class="review-name">Camille B.</div>
+              <div class="review-meta">Massongy · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Dîner en famille au restaurant de Messery : tout le monde était ravi, des enfants aux grands-parents. Les entrées (carpaccio de bœuf, bruschetta) étaient délicieuses, et les vins italiens bien choisis.</p>
+          <div class="review-author">
+            <div class="review-avatar">JP</div>
+            <div>
+              <div class="review-name">Julie P.</div>
+              <div class="review-meta">Messery · Google</div>
+            </div>
+          </div>
+        </div>
+
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Envie d'une bonne pizza ce soir ?</h2>
+    <p>Retrouvez-nous à Massongy ou à Messery — sur place ou à emporter.</p>
+    <a href="#locations" class="btn btn-white">Choisir mon adresse</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Pizz'Amore</div>
+        <p>Pizzeria artisanale, installée en Haute-Savoie. Pizza classique et ruota di carro, pâtes fraîches, ingrédients italiens sélectionnés avec passion.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Massongy</h4>
+        <ul>
+          <li>2 Rte de l'Église</li>
+          <li>74140 Massongy</li>
+          <li><a href="tel:0667542876">06 67 54 28 76</a></li>
+          <li>Mar – Dim · 18h–22h</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Messery</h4>
+        <ul>
+          <li>4 Rue du Véret</li>
+          <li>74140 Messery</li>
+          <li><a href="tel:0765232637">07 65 23 26 37</a></li>
+          <li>Mar – Sam · 12h–14h & 18h30–22h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Pizz'Amore — Tous droits réservés</span>
+      <span>Pizzeria artisanale · Haute-Savoie</span>
+    </div>
+  </footer>
+
 </body>
 </html>

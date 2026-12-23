@@ -1,4 +1,4 @@
-// Décor de Noël : neige sur toutes les pages + traîneau sur l'accueil.
+// Décor de Noël : neige et tas de neige sur toutes les pages + traîneau sur l'accueil.
 // Disparaît tout seul le 1er janvier 2027 à minuit.
 // Aperçu "après le 1er janvier" : ajouter ?apercu à la fin de l'adresse.
 (function () {
@@ -50,6 +50,25 @@
     window.addEventListener('resize', taille);
     requestAnimationFrame(tomber);
   }
+
+  /* ── Tas de neige dans les coins du bas ── */
+  const tas = (cote) => {
+    const div = document.createElement('div');
+    div.className = 'fetes-tas';
+    div.setAttribute('aria-hidden', 'true');
+    div.style.cssText = 'position:fixed;bottom:0;' + cote + ':0;width:clamp(105px,19vw,270px);z-index:98;pointer-events:none;line-height:0' +
+      (cote === 'right' ? ';transform:scaleX(-1)' : '');
+    div.innerHTML = `
+    <svg viewBox="0 0 270 110" style="display:block;width:100%;height:auto;filter:drop-shadow(0 -2px 8px rgba(0,0,0,0.35))">
+      <path d="M0 12 C40 14 62 44 98 56 C140 68 160 66 190 84 C214 98 240 106 270 110 H0 Z" fill="#f7fbff"/>
+      <path d="M0 50 C34 50 56 72 96 80 C140 88 180 92 226 110 H0 Z" fill="#dce9f5"/>
+      <path d="M0 80 C40 78 70 96 130 110 H0 Z" fill="#c9dbec"/>
+      <g fill="#fff"><circle cx="26" cy="64" r="1.8"/><circle cx="64" cy="82" r="1.5"/><circle cx="112" cy="92" r="1.8"/><circle cx="160" cy="98" r="1.4"/></g>
+    </svg>`;
+    document.body.appendChild(div);
+  };
+  tas('left');
+  tas('right');
 
   /* ── Traîneau (accueil seulement) ── */
   const hero = document.querySelector('.hero');

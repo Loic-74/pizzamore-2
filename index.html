@@ -652,6 +652,34 @@
       <span>Pizzeria artisanale · Haute-Savoie</span>
     </div>
   </footer>
+  <script>
+(function () {
+  // Disparaît tout seul le 5 janvier 2027
+  if (new Date() >= new Date('2027-01-05T00:00:00+01:00')) return;
+
+  // Bande en haut
+  const nav = document.querySelector('nav');
+  const bande = document.createElement('div');
+  bande.innerHTML = '🎄 <strong>Foodtruck de Massongy fermé</strong> du 24 décembre au 4 janvier inclus. Réouverture mardi 5 janvier à 18h.';
+  bande.style.cssText = 'position:relative;z-index:2;background:#c0392b;color:#fff;text-align:center;padding:0.8rem 1.2rem;font-size:0.95rem;line-height:1.5';
+  nav.after(bande);
+  const caler = () => { bande.style.marginTop = nav.offsetHeight + 'px'; };
+  caler();
+  window.addEventListener('load', caler);
+  window.addEventListener('resize', caler);
+
+  // FERMÉ sur la photo du foodtruck (accueil)
+  const carte = document.querySelector('a.loc-card[href="Massongy.html"]');
+  if (carte) {
+    carte.style.position = 'relative';
+    carte.querySelector('img').style.filter = 'grayscale(1) brightness(0.5)';
+    const badge = document.createElement('div');
+    badge.innerHTML = '<div><strong style="font-size:1.5rem">FERMÉ</strong><br>jusqu\'au 4 janvier inclus</div>';
+    badge.style.cssText = 'position:absolute;top:0;left:0;right:0;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff';
+    carte.appendChild(badge);
+  }
+})();
+</script>
 
 </body>
 </html>
